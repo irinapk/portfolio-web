@@ -106,7 +106,7 @@ function ProjectCard({ project, index, onOpen }) {
     <button className="card" data-flip={project.id} onPointerMove={move} onPointerLeave={leave} onClick={(e) => onOpen(index, e)}>
       <div className="card__cover" ref={coverRef}>
         <span className="card__idx">{String(index + 1).padStart(2, "0")}</span>
-        <img src={imgUrl(project.cover)} alt="" loading="lazy" />
+        <img src={imgUrl(project.cover)} alt="" loading="lazy" style={project.coverPosition ? { objectPosition: project.coverPosition } : undefined} />
         <span className="card__glare" />
       </div>
       <div className="card__meta">

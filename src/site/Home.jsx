@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import Background3D from "./components/Background3D";
 import { Loader, Nav, ScrollChrome } from "./components/Chrome";
 import ProjectModal from "./components/ProjectModal";
@@ -10,7 +11,6 @@ import OffClock from "./sections/OffClock";
 import Contact from "./sections/Contact";
 import { PROJECTS } from "./data/projects";
 import { prefersReducedMotion } from "./lib/ticker";
-import "./styles/site.scss";
 
 /** Fade/slide in below-the-fold blocks. Anything already on screen (or without IntersectionObserver) stays visible. */
 function useReveal() {
@@ -58,10 +58,24 @@ function useMagnetic() {
   }, []);
 }
 
+/** Arriving from another page with /#section: jump there once the layout has settled. */
+function useHashScroll() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return undefined;
+    const id = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant", block: "start" }), 120);
+    return () => clearTimeout(id);
+  }, [hash]);
+}
+
 export default function Home() {
   const [modal, setModal] = useState({ open: false, index: 0, x: 0, y: 0 });
   useReveal();
   useMagnetic();
+  useHashScroll();
+  useEffect(() => {
+    document.title = "Irina Park · Web Developer";
+  }, []);
 
   const openProject = useCallback((index, e) => {
     const x = e?.clientX || window.innerWidth / 2;

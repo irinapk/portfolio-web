@@ -1,12 +1,30 @@
-import { Route, Routes } from "react-router";
+import { useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router";
 import Home from "./site/Home.jsx";
+import BlogPage from "./site/blog/BlogPage.jsx";
+import PostPage from "./site/blog/PostPage.jsx";
+import "./site/styles/site.scss";
+import "./site/styles/blog.scss";
 
-// The 2026 redesign is a single page; project details open in a modal instead of /project.
+/** New pages start at the top (links with a #hash handle their own scrolling). */
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash]);
+  return null;
+}
+
 function App() {
   return (
-    <Routes>
-      <Route path="*" element={<Home />} />
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/posts" element={<BlogPage />} />
+        <Route path="/posts/:slug" element={<PostPage />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </>
   );
 }
 

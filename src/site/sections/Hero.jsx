@@ -2,6 +2,10 @@ import { useEffect, useRef } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ArrowUpRight } from "../components/Icons";
 import { CV_URL, RIBBON_A, RIBBON_B } from "../data/content";
+import { PROJECTS } from "../data/projects";
+
+// companies/teams worked with (study projects excluded)
+const TEAMS = new Set(PROJECTS.filter((p) => p.company !== "Study project").map((p) => p.company)).size;
 import { addTick, prefersReducedMotion } from "../lib/ticker";
 
 export const Rich = ({ k }) => <Trans i18nKey={k} components={{ em: <span className="serif" />, br: <br /> }} />;
@@ -50,8 +54,8 @@ export function Hero() {
         <div className="stats">
           {[
             ["5+", "hero.stat1"],
-            ["16", "hero.stat2"],
-            ["6", "hero.stat3"],
+            [String(PROJECTS.length), "hero.stat2"],
+            [String(TEAMS), "hero.stat3"],
           ].map(([v, k]) => (
             <div className="stat" key={k}>
               <b>{v}</b>

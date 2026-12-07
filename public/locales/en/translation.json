@@ -7,7 +7,9 @@
     "contact": "Contact",
     "talk": "Let's talk",
     "top": "Irina Park, back to top",
-    "lang": "Switch language"
+    "lang": "Switch language",
+    "blog": "Blog",
+    "home": "Irina Park, home"
   },
   "chapters": {
     "hero": "Hello",
@@ -18,13 +20,13 @@
     "contact": "Contact"
   },
   "hero": {
-    "chip": "Frontend developer · Seoul, KR",
+    "chip": "Web developer · Seoul, KR",
     "title": "I turn complex systems<br/>into <em>clear</em> interfaces.",
-    "lede": "Frontend developer with five years of building monitoring dashboards for power plants and steel mills, admin platforms, security portals and consumer apps.",
+    "lede": "Web application developer with a backend background. For five years I've built monitoring dashboards for power plants and steel mills, admin platforms, security portals and consumer apps, end to end when the project needs it.",
     "cta1": "See selected work",
     "cta2": "Download CV",
     "scroll": "Scroll to explore",
-    "stat1": "years shipping UI",
+    "stat1": "years building for the web",
     "stat2": "projects delivered",
     "stat3": "teams · energy → fintech"
   },
@@ -48,8 +50,8 @@
       {
         "year": "2021",
         "company": "FNS Value",
-        "title": "Learned to code. Shipped a Next.js migration.",
-        "text": "Java was my first language. Months later I was rebuilding the Guardian-CCS homepage and portal in React and Next.js."
+        "title": "Trained in backend, shipped on the frontend",
+        "text": "I studied backend development with Java and Spring. Months later I was rebuilding the Guardian-CCS homepage and portal in React and Next.js."
       },
       {
         "year": "2022",
@@ -68,6 +70,12 @@
         "company": "TechDas · Mellowing · Yaong · RyznSquare",
         "title": "Steel, power, rewards and Vue",
         "text": "Monitoring systems for POSCO and Hyundai Steel, a TypeScript + GraphQL admin, a full-stack rewards app on AWS and a Vue 3 QA tool."
+      },
+      {
+        "year": "2025",
+        "company": "Snow Peak Korea",
+        "title": "A brand homepage and admin in Next.js",
+        "text": "Built the Snow Peak Korea admin system and brand pages with Next.js, TypeScript and Tailwind: product, member and event management, Excel exports and map integration."
       },
       {
         "year": "2026",
@@ -100,7 +108,7 @@
   "stack": {
     "label": "Stack",
     "title": "A toolkit <em>in orbit</em>",
-    "lede": "Three rings around one core. Hover or tap a ring to see what's on it: the inner ring is my everyday frontend work, the outer one is what lets me ship end to end.",
+    "lede": "Three rings around one core. Hover or tap a ring to see what's on it. I trained on the outer ring, Java and Spring, and spend most days on the inner one, building the interfaces people actually use.",
     "rings": [
       "Frontend core",
       "Interface & data",
@@ -109,38 +117,38 @@
   },
   "off": {
     "label": "Off the clock",
-    "title": "The person <em>behind</em> the commits",
-    "lede": "Food, animals and music first. Then new places, good books and time with family, friends and my cat.",
+    "title": "Beyond <em>work</em>",
+    "lede": "Away from the screen, the conversations I enjoy most tend to turn to animals, film and music. The rest of my time goes to family and friends, exploring new places and reading.",
     "photo": "Hover for colour",
     "photoAlt": "Irina Park sitting on a stool, smiling",
     "tiles": {
       "food": {
-        "title": "Food, always",
-        "text": "I'll plan a whole weekend around one good bowl of noodles."
+        "title": "Food",
+        "text": "Best enjoyed at a shared table with family and friends."
       },
       "cat": {
-        "title": "My cat",
-        "text": "Senior reviewer of everything on my keyboard."
+        "title": "Animals",
+        "text": "I share my home with a cat and always welcome a conversation about animals."
       },
       "music": {
         "title": "Music & guitar",
-        "text": "Teaching myself guitar, one stubborn chord at a time."
+        "text": "A constant background to my day. I'm also teaching myself guitar."
       },
       "books": {
-        "title": "Books",
-        "text": "Psychology, novels and fantasy."
+        "title": "Books & games",
+        "text": "Reading mostly psychology, alongside fiction and fantasy, and unwinding with a good video game."
       },
       "movies": {
-        "title": "Movies",
-        "text": "The default plan for a free evening."
+        "title": "Film",
+        "text": "My favourite way to spend an evening, ideally followed by a good discussion."
       },
       "places": {
         "title": "New places",
-        "text": "Wandering somewhere I've never been."
+        "text": "Exploring somewhere unfamiliar, whether near or far."
       },
       "people": {
         "title": "Family & friends",
-        "text": "Quality time, ideally around good food."
+        "text": "Time with them is something I always make a priority."
       }
     }
   },
@@ -164,5 +172,30 @@
     "prev": "Previous image",
     "next": "Next image",
     "hint": "Click the image to zoom · ← → to browse · Esc to close"
+  },
+  "blog": {
+    "chip": "Blog · Notes from work",
+    "title": "Notes from <em>across the stack</em>",
+    "lede": "Write-ups on dashboards, migrations, 3D on the web and the career path that got me here.",
+    "bannerAlt": "Irina Park wearing headphones on a Seoul street in the evening",
+    "listTitle": "All posts",
+    "filterLabel": "Filter posts by category",
+    "search": "Search posts",
+    "placeholder": "Placeholder",
+    "minutes_one": "{{count}} min read",
+    "minutes_other": "{{count}} min read",
+    "read": "Read",
+    "emptyTitle": "First posts are on the way",
+    "emptyText": "I'm writing up lessons from real projects. Check back soon, or say hello in the meantime.",
+    "noResults": "No posts match that search.",
+    "reset": "Show all posts",
+    "home": "Portfolio",
+    "back": "All posts",
+    "onThisPage": "On this page",
+    "more": "Keep reading",
+    "role": "Web developer, Seoul",
+    "copy": "Copy",
+    "copied": "Copied",
+    "missingTitle": "This post doesn't exist (yet)."
   }
 }

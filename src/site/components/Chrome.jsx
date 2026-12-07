@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link, useLocation } from "react-router-dom";
 import { ChiliLogo, ArrowUpRight } from "./Icons";
 import { SECTION_IDS } from "../data/content";
 import { addTick, prefersReducedMotion } from "../lib/ticker";
@@ -24,8 +25,14 @@ function useActiveSection() {
   return active;
 }
 
+let loaderShown = false; // only on the first visit of a session, not when navigating back from the blog
+
 export function Loader() {
-  const [state, setState] = useState(prefersReducedMotion() ? "gone" : "counting");
+  const [state, setState] = useState(() => {
+    const s = loaderShown || prefersReducedMotion() ? "gone" : "counting";
+    loaderShown = true;
+    return s;
+  });
   const countRef = useRef(null);
   useEffect(() => {
     if (state !== "counting") return undefined;
@@ -59,12 +66,40 @@ const NAV_ITEMS = [
   ["journey", "nav.journey"],
   ["stack", "nav.stack"],
   ["offclock", "nav.off"],
+  ["blog", "nav.blog"],
   ["contact", "nav.contact"],
 ];
 
+/** Section links scroll on the home page and navigate to "/#section" from other pages; "blog" is its own page. */
+function NavLink({ id, onHome, active, children }) {
+  const className = active ? "is-active" : "";
+  if (id === "blog") {
+    return (
+      <Link to="/posts" data-nav={id} className={className}>
+        {children}
+      </Link>
+    );
+  }
+  if (onHome) {
+    return (
+      <a href={`#${id}`} data-nav={id} className={className}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link to={{ pathname: "/", hash: `#${id}` }} data-nav={id} className={className}>
+      {children}
+    </Link>
+  );
+}
+
 export function Nav() {
   const { t, i18n } = useTranslation();
-  const active = useActiveSection();
+  const { pathname } = useLocation();
+  const onHome = pathname === "/";
+  const section = useActiveSection();
+  const active = onHome ? section : pathname.startsWith("/posts") ? "blog" : "";
   const navRef = useRef(null);
   const menuRef = useRef(null);
   const [pill, setPill] = useState({ left: 0, width: 0, visible: false });
@@ -85,7 +120,7 @@ export function Nav() {
 
   useLayoutEffect(() => {
     const place = () => {
-      const link = menuRef.current?.querySelector(`a[href="#${active}"]`);
+      const link = active && menuRef.current?.querySelector(`[data-nav="${active}"]`);
       if (!link) return setPill((p) => ({ ...p, visible: false }));
       const r = link.getBoundingClientRect();
       const m = menuRef.current.getBoundingClientRect();
@@ -93,8 +128,14 @@ export function Nav() {
     };
     place();
     window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
-  }, [active, i18n.language]);
+    const ro = new ResizeObserver(place);
+    if (menuRef.current) ro.observe(menuRef.current);
+    document.fonts?.ready.then(place);
+    return () => {
+      window.removeEventListener("resize", place);
+      ro.disconnect();
+    };
+  }, [active, i18n.language, pathname]);
 
   const switchLanguage = () => {
     const next = isKo ? "en" : "ko";
@@ -104,16 +145,23 @@ export function Nav() {
 
   return (
     <nav className="nav" ref={navRef} aria-label="Main">
-      <a className="nav__brand" href="#top" aria-label={t("nav.top")}>
-        <ChiliLogo />
-        Irina Park
-      </a>
+      {onHome ? (
+        <a className="nav__brand" href="#top" aria-label={t("nav.top")}>
+          <ChiliLogo />
+          Irina Park
+        </a>
+      ) : (
+        <Link className="nav__brand" to="/" aria-label={t("nav.home")}>
+          <ChiliLogo />
+          Irina Park
+        </Link>
+      )}
       <ul className="nav__menu" ref={menuRef}>
         {NAV_ITEMS.map(([id, key]) => (
           <li key={id}>
-            <a href={`#${id}`} className={active === id ? "is-active" : ""}>
+            <NavLink id={id} onHome={onHome} active={active === id}>
               {t(key)}
-            </a>
+            </NavLink>
           </li>
         ))}
         <li
@@ -123,6 +171,10 @@ export function Nav() {
         />
       </ul>
       <div className="nav__actions">
+        {/* the full menu is hidden on small screens, so the blog gets its own link there */}
+        <Link className={`nav__blog mono${active === "blog" ? " is-active" : ""}`} to="/posts">
+          {t("nav.blog")}
+        </Link>
         <button className="nav__lang" onClick={switchLanguage} aria-label={t("nav.lang")}>
           {isKo ? (
             <>
@@ -134,10 +186,10 @@ export function Nav() {
             </>
           )}
         </button>
-        <a className="btn btn--primary btn--sm nav__cta" href="#contact">
+        <Link className="btn btn--primary btn--sm nav__cta" to={onHome ? "#contact" : { pathname: "/", hash: "#contact" }}>
           <span>{t("nav.talk")}</span>
           <ArrowUpRight />
-        </a>
+        </Link>
       </div>
     </nav>
   );
@@ -145,7 +197,7 @@ export function Nav() {
 
 const CHAPTER_NUMBERS = { hero: "01", journey: "02", work: "03", stack: "04", offclock: "05", contact: "06" };
 
-export function ScrollChrome() {
+export function ScrollChrome({ chapters = true }) {
   const { t } = useTranslation();
   const active = useActiveSection();
   const barRef = useRef(null);
@@ -160,11 +212,13 @@ export function ScrollChrome() {
   return (
     <>
       <div className="progress" ref={barRef} aria-hidden="true" />
+      {chapters && (
       <div className="chapter mono" aria-hidden="true" key={active}>
         <span className="chapter__n">{CHAPTER_NUMBERS[active]}</span>
         <span className="chapter__bar" />
         <span>{t(`chapters.${active}`)}</span>
       </div>
+      )}
     </>
   );
 }

@@ -1,7 +1,42 @@
 // Project data for the 2026 redesign. Image paths are relative to /public/images/projects.
 // Newest first. `industrial: true` projects also appear in the featured TechDas stack.
+// `coverPosition` (optional) is the CSS object-position used when the cover is cropped on cards.
 
 export const PROJECTS = [
+  {
+    id: "snowpeak",
+    title: "Snow Peak Admin & Homepage",
+    ko: "(주)스노우피크 코리아",
+    company: "Snow Peak Korea",
+    year: 2025,
+    tags: ["Next.js", "TypeScript", "Publishing"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Storybook", "React Hook Form", "Kakao Map SDK", "react-beautiful-dnd", "Daum Postcode", "CKEditor"],
+    description:
+      "An ERP admin system for managing products, members, events and promotions, store information and site settings, alongside the Snow Peak Korea brand pages.",
+    work: [
+      "Full front-end development with Next.js",
+      "File uploads, Excel export and map integration",
+      "A reusable browser-window popup component",
+      "Deployed early versions to the dev server for testing",
+    ],
+    cover: "snowpeak/snowpeak-bg.jpg",
+    coverPosition: "100% 50%",
+    images: [
+      "snowpeak/ceo-greeting.jpg",
+      "snowpeak/brand-history.jpg",
+      "snowpeak/brand-history-2.jpg",
+      "snowpeak/brand-history-3.jpg",
+      "snowpeak/spk-camp.jpg",
+      "snowpeak/spk-brand.jpg",
+      "snowpeak/screen-1.png",
+      "snowpeak/screen-2.png",
+      "snowpeak/screen-3.png",
+      "snowpeak/screen-4.png",
+      "snowpeak/screen-5.png",
+      "snowpeak/screen-6.png",
+      "snowpeak/screen-7.png",
+    ],
+  },
   {
     id: "hds-blow",
     title: "Hyundai Steel Parallel Blower Optimization",
@@ -99,11 +134,11 @@ export const PROJECTS = [
     description:
       "An all-in-one rewards platform with points and coupons from mobile games, ads and step counts, plus a summer swimming-pool booking system.",
     work: [
-      "Publishing in React",
-      "Reusable React components",
+      "Publishing in React, including animations and page transitions",
+      "Fully interactive reusable components",
       "Seat map with seat selection",
-      "Base configuration (context, routing)",
-      "Tech support throughout the project",
+      "All base configuration (context, routing)",
+      "Tech support throughout the whole development process",
     ],
     cover: "yaong_store/054731.png",
     images: [
@@ -115,6 +150,7 @@ export const PROJECTS = [
       "yaong_store/Map.png",
       "yaong_store/티켓 예약하기_평상선택(선택완료).png",
       "yaong_store/Reservation ticket.png",
+      "yaong_store/reviews.png",
     ],
   },
   {
